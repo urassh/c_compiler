@@ -1,4 +1,4 @@
-.PHONY: all assemble clean
+.PHONY: all assemble test clean
 
 ARG ?= 42
 
@@ -9,6 +9,9 @@ assemble: main.c
 	mkdir -p generated
 	gcc -o generated/compiler main.c
 	./generated/compiler $(ARG) > main.s
+
+test: assemble
+	./test/test.sh
 
 clean:
 	rm -rf generated main.s 9cc
