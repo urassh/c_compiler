@@ -1,0 +1,7 @@
+services:
+  c_compiler:
+    build: .
+    platform: linux/amd64
+    volumes:
+      - .:/work
+
