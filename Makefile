@@ -2,12 +2,16 @@
 
 ARG ?= 42
 
+CC := gcc
+CFLAGS := -I.
+SRCS := main.c
+
 all: assemble
 	gcc -o 9cc main.s
 
-assemble: main.c
+assemble: $(SRCS)
 	mkdir -p generated
-	gcc -o generated/compiler main.c
+	$(CC) $(CFLAGS) -o generated/compiler $(SRCS)
 	./generated/compiler $(ARG) > main.s
 
 test: assemble
